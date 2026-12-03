@@ -202,7 +202,9 @@ export class PlayWorld {
   }
 
   update(dt: number, camera: THREE.Camera) {
-    dt = Math.min(dt, 0.05);
+    // Only guard against long pauses (tab switch). Phone AR often renders at 10–20 fps, and a
+    // tighter cap would make the game clock run slower than real time there.
+    dt = Math.min(Math.max(dt, 0), 0.15);
     camera.getWorldPosition(this.cameraWorld);
     this.entities.forEach((e) => this.updateEntity(e, dt));
     this.particles.update(dt);

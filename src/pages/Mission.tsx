@@ -2,7 +2,7 @@
 import type { Go } from '../App';
 import { Button } from '../components/UI';
 import { IconPlay } from '../components/Icons';
-import { EggSlot } from '../components/Art';
+import { EggSlot, SpottedEgg } from '../components/Art';
 import { TopBar } from '../components/Chrome';
 import { MISSION } from '../data/story';
 import { DINOSAURS, TOTAL_DINOS } from '../data/dinosaurs';
@@ -35,7 +35,12 @@ export function Mission({ go }: { go: Go }) {
 
       <div className="sb-pad" style={{ marginTop: 16 }}>
         <div className="steps-card">
-          {MISSION.steps.map((s) => <div key={s.text}><span aria-hidden>{s.icon}</span><span>{s.text}</span></div>)}
+          {MISSION.steps.map((s, i) => (
+            <div key={s.text}>
+              <SpottedEgg className="step-egg" aria-hidden color={s.egg[0]} spots={[s.egg[1], s.egg[1], s.egg[1]]} outline={s.egg[1]} style={{ animationDelay: `${i * 0.18}s` }} />
+              <span>{s.text}</span>
+            </div>
+          ))}
         </div>
       </div>
 

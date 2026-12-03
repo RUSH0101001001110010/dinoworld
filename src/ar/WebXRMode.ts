@@ -98,8 +98,12 @@ export class WebXRMode {
     this.cb.onEnd();
   };
 
-  private onFrame = (_t: number, frame?: XRFrame) => {
-    const dt = this.clock.getDelta();
+  private lastT = 0;
+  private onFrame = (t: number, frame?: XRFrame) => {
+    // use the XR frame timestamp: it matches the camera's real frame timing
+    const clockDt = this.clock.getDelta();
+    const dt = this.lastT && t > this.lastT ? (t - this.lastT) / 1000 : clockDt;
+    this.lastT = t;
     if (!frame) return;
     const ref = this.renderer.xr.getReferenceSpace();
     if (!ref) return;

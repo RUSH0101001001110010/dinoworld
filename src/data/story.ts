@@ -29,12 +29,13 @@ export const MISSION = {
   title: 'Your Mission',
   subtitle: `Find all ${TOTAL_WORD} babies!`,
   steps: [
-    { icon: '📷', text: 'Explore your surroundings.' },
-    { icon: '🥚', text: 'Discover a hidden egg.' },
-    { icon: '✨', text: 'Tap to hatch it.' },
-    { icon: '❤️', text: 'Make a new dino friend.' },
-    { icon: '📖', text: `Collect all ${TOTAL_WORD} babies.` },
-    { icon: '🏠', text: 'Return to Mama Dino.' },
+    // each step gets a tiny spotted egg in its own colour (egg colour, spot colour)
+    { egg: ['#FFC9A3', '#F28A5B'], text: 'Explore your surroundings.' },
+    { egg: ['#FFE48A', '#F2B33D'], text: 'Discover a hidden egg.' },
+    { egg: ['#C8EDA8', '#6FBF4A'], text: 'Tap to hatch it.' },
+    { egg: ['#A9E6E0', '#3FB7AC'], text: 'Make a new dino friend.' },
+    { egg: ['#CFD3FF', '#7C84E8'], text: `Collect all ${TOTAL_WORD} babies.` },
+    { egg: ['#FFC4DC', '#EE6FA5'], text: 'Return to Mama Dino.' },
   ],
 };
 

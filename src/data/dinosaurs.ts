@@ -60,7 +60,7 @@ export const DINOSAURS: Dinosaur[] = [
     traits: [{ label: 'Confident', icon: '👑' }, { label: 'Cheeky', icon: '😊' }, { label: 'Bossy', icon: '⚡' }],
     colors: { body: '#7DC243', belly: '#F6D84A', accent: '#FBE7B5', spot: '#68AE36', cheek: '#FF9E9E', face: '#B9E06C' },
     tint: '#F9C46B',
-    hatchGreeting: "HIIII! Is that you?! I've been waiting inside that egg FOREVER. Anyway, I'm Tricky. Wanna be friends?",
+    hatchGreeting: "Hiii! Is that you?! I've been waiting inside that egg FOREVER. Anyway, I'm Tricky. Wanna be friends?",
     introduction: "Three horns, one big attitude and absolutely no understanding of personal space. That's me!",
     tapLines: ['Did someone say snacks?', 'Boop me again. I dare you.', 'I am the boss of this table now.'],
     facts: [

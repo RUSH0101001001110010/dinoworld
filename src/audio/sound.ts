@@ -136,13 +136,23 @@ function pick(patterns: RegExp[]): SpeechSynthesisVoice | undefined {
   return en[0];
 }
 
+/** Shouty caps ("HIIII", "RAAAWR", "VERY") get spelled out letter by letter by speech
+ *  engines, so speak them as normal words with stretched letters squeezed down. */
+function speakable(text: string) {
+  return text
+    .replace(/\*[^*]+\*/g, '')
+    .replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '')
+    .replace(/\b[A-Z]{2,}\b/g, (w) => w.toLowerCase().replace(/([a-z])\1{2,}/g, '$1'))
+    .replace(/([a-zA-Z])\1{2,}/g, '$1');
+}
+
 /** Reads a line aloud in the character's own voice (Web Speech API, if available). */
 export function speak(text: string, d?: Pick<Dinosaur, 'voice'>, opts: { mama?: boolean } = {}) {
   const st = progress.get();
   if (!st.soundOn || !st.voiceOn || !('speechSynthesis' in window)) return;
   try {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/\*[^*]+\*/g, '').replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, ''));
+    const u = new SpeechSynthesisUtterance(speakable(text));
     if (opts.mama) {
       const v = pick(FEMALE);
       if (v) u.voice = v;
