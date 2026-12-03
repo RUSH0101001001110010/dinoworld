@@ -43,7 +43,7 @@ export function FoundEgg({ id, onHatch, onClose }: { id: DinoId; onHatch: () => 
 export function HatchingHUD({ startedAt }: { startedAt: number }) {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    const t = window.setInterval(() => setStep(Math.min(2, Math.floor((performance.now() - startedAt) / 2300))), 200);
+    const t = window.setInterval(() => setStep(Math.min(2, Math.floor((performance.now() - startedAt) / 1200))), 100);
     return () => window.clearInterval(t);
   }, [startedAt]);
   return (

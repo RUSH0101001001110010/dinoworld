@@ -119,7 +119,7 @@ export function ARScreen({ go }: { go: Go }) {
         setStage('baby'); setCurrentId(id);
         showBubble(id, d.hatchGreeting, 7000);
         speak(d.hatchGreeting, d);
-        window.setTimeout(() => { if (modeRef.current) setCard(id); }, 2600);
+        window.setTimeout(() => { if (modeRef.current) setCard(id); }, 1300);
       },
       onBabyTapped(id) {
         const d = DINO_BY_ID[id];
@@ -127,7 +127,7 @@ export function ARScreen({ go }: { go: Go }) {
         showBubble(id, line, 4500);
         speak(line, d);
         setCurrentId(id);
-        window.setTimeout(() => { if (modeRef.current) setCard(id); }, 900);
+        window.setTimeout(() => { if (modeRef.current) setCard(id); }, 600);
       },
     };
   }
@@ -167,7 +167,7 @@ export function ARScreen({ go }: { go: Go }) {
     showToast(`${d.name} joined your Dino Family! ${n}/${TOTAL_DINOS}`, ARTS[id]);
     const m = modeRef.current;
     if (n >= TOTAL_DINOS) { window.setTimeout(() => sfx.celebrate(), 1200); setStage('idle'); return; }
-    if (m instanceof WebXRMode) window.setTimeout(() => { if (modeRef.current === m) { m.placing = true; setStage('scan'); flashHint(); } }, 2600);
+    if (m instanceof WebXRMode) window.setTimeout(() => { if (modeRef.current === m) { m.placing = true; setStage('scan'); flashHint(); } }, 1500);
     else setStage('idle');
   }
 

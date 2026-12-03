@@ -9,7 +9,7 @@ import { clamp01, lerp } from '../three/toolkit';
 
 export type DinoAction = 'greet' | 'happy' | 'dance' | 'react' | 'emerge' | 'notice' | 'talk';
 
-const DUR: Record<DinoAction, number> = { greet: 1.8, happy: 1.7, dance: 3.2, react: 0.65, emerge: 2.6, notice: 1.0, talk: 2.2 };
+const DUR: Record<DinoAction, number> = { greet: 1.2, happy: 1.15, dance: 2.2, react: 0.45, emerge: 1.5, notice: 0.6, talk: 1.8 };
 
 const tmp = new THREE.Vector3();
 

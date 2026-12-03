@@ -1,7 +1,7 @@
 /**
  * Image-marker AR fallback (iPhone Safari and any browser without WebXR AR).
  * Uses MindAR's image tracker (vendored locally in /public/vendor/mindar) on the
- * live rear-camera feed. Each of the six printed egg markers anchors its own egg.
+ * live rear-camera feed. Each printed egg card (one per baby) anchors its own egg.
  * Honest limitation: content is anchored to the printed marker, not to arbitrary
  * floor surfaces.
  */
@@ -115,6 +115,9 @@ export class MarkerMode {
     this.video.srcObject = this.stream;
     await this.video.play().catch(() => undefined);
     await new Promise<void>((res) => { if (this.video.videoWidth) res(); else this.video.onloadedmetadata = () => res(); });
+    // MindAR reads frames with drawImage(video, 0, 0, video.width, video.height): a <video>'s
+    // width/height attributes are 0 unless set, which would feed the tracker empty frames.
+    this.syncVideoSize();
 
     this.cb.onStatus('Loading the dino tracker…');
     const [{ Controller }, targets] = await Promise.all([loadMindAR(), getTargets(this.cb.onStatus)]);
@@ -124,6 +127,8 @@ export class MarkerMode {
       inputWidth: this.video.videoWidth,
       inputHeight: this.video.videoHeight,
       maxTrack: 1,
+      warmupTolerance: 2, // show the egg after 2 good frames instead of 5
+      missTolerance: 10, // don't drop it the moment the hand wobbles
       onUpdate: (data: { type: string; targetIndex: number; worldMatrix: number[] | null }) => {
         if (data.type !== 'updateMatrix') return;
         const a = this.anchors[data.targetIndex];
@@ -188,7 +193,18 @@ export class MarkerMode {
     this.cb.onTargetFound(id);
   }
 
+  /** keep the video's width/height attributes equal to the real camera frame size */
+  private syncVideoSize() {
+    const v = this.video;
+    if (v.videoWidth && (v.width !== v.videoWidth || v.height !== v.videoHeight)) {
+      v.width = v.videoWidth; v.height = v.videoHeight;
+      return true;
+    }
+    return false;
+  }
+
   private loop = () => {
+    if (this.syncVideoSize()) this.resize(); // e.g. the phone rotated
     const dt = this.clock.getDelta();
     this.world.update(dt, this.camera);
     this.renderer.render(this.scene, this.camera);

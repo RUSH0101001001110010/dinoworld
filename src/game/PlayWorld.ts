@@ -37,7 +37,8 @@ export interface WorldCallbacks {
   onBabyTapped?(id: DinoId): void;
 }
 
-const HATCH = { crackStart: 1.1, split: 3.1, emergeEnd: 3.6, stretchEnd: 6.0, done: 6.9 };
+// snappy hatch: ~1.5 s of shaking/cracking, baby out at 1.5 s, all done by 3.6 s
+const HATCH = { crackStart: 0.4, split: 1.5, emergeEnd: 1.8, stretchEnd: 3.2, done: 3.6 };
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3();
 const proxyMat = new THREE.MeshBasicMaterial({ visible: false });
 const proxyGeo = new THREE.SphereGeometry(1, 10, 8);
@@ -214,7 +215,7 @@ export class PlayWorld {
 
     if (e.state === 'egg' && e.egg) {
       const egg = e.egg;
-      const pop = clamp01(e.appearT / 0.7);
+      const pop = clamp01(e.appearT / 0.45);
       egg.group.scale.setScalar(Math.max(0.001, easeOutBack(pop)));
       // gentle bounce + glow while waiting to be tapped
       const bounce = Math.max(0, Math.sin(e.t * 2.4)) ** 3;
@@ -275,7 +276,7 @@ export class PlayWorld {
       egg.shake.position.y = Math.abs(Math.sin(t * 7)) * 0.03 * (1 + intensity * 2);
       egg.glow.material.opacity = 0.5 + intensity * 0.5;
       egg.glow.scale.setScalar(1.4 + intensity * 0.8);
-      const shakeTick = Math.floor(t * 3.2);
+      const shakeTick = Math.floor(t * 5);
       once(`shake${shakeTick}`, () => sfx.shake());
       if (t > HATCH.crackStart) {
         const cp = (t - HATCH.crackStart) / (HATCH.split - HATCH.crackStart);
